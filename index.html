@@ -879,6 +879,7 @@ let tx0=null;document.addEventListener('touchstart',e=>{tx0=V==='pdf'&&pg.z===1&
 document.addEventListener('touchend',e=>{if(!tx0)return;const x=e.changedTouches[0].clientX-tx0[0],y=e.changedTouches[0].clientY-tx0[1];if(Math.abs(x)>60&&Math.abs(x)>2*Math.abs(y))turn(pg.p+(x<0?1:-1))},{passive:true});
 document.addEventListener('keydown',e=>{if(V==='pdf'&&e.target.tagName!=='INPUT'){if(e.key==='ArrowRight')turn(pg.p+1);if(e.key==='ArrowLeft')turn(pg.p-1)}});setInterval(tick,1000);
 draw();
+if('serviceWorker'in navigator&&/(\.github\.io|^localhost)$/.test(location.hostname))navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage({photos:Object.values(PH2).map(p=>`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(p[0]).replace(/'/g,'%27')}?width=960`)})).catch(()=>{});
 
 }
 </script></body></html>
