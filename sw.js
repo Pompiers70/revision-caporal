@@ -1,6 +1,6 @@
 // Mode hors connexion : l'appli s'ouvre sans réseau après une première ouverture en ligne.
-const V='caporal-v1', IMG='caporal-photos-v1';
-const CORE=['./','manifest.webmanifest?v=6','icon-180.png?v=6','icon-192.png?v=6','pdf.min.js','pdf.worker.min.js','guides/index.json'];
+const V='caporal-v2', IMG='caporal-photos-v1';
+const CORE=['./','manifest.webmanifest?v=6','icon-180.png?v=6','icon-192.png?v=6','pdf.min.js','pdf.worker.min.js','guides/index.json','guides/nouveautes.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('caporal-')&&n!==V&&n!==IMG).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 const net=async(r,key)=>{const x=await fetch(r);if(x.ok)await (await caches.open(V)).put(key||r,x.clone());return x};
@@ -11,7 +11,7 @@ const kept=async(r,name)=>{const h=await caches.match(r.url,{cacheName:name});if
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||r.headers.has('range'))return;const u=new URL(r.url);
  if(u.origin===location.origin){
   if(r.mode==='navigate')return e.respondWith(fresh(e,'./'));
-  if(u.pathname.endsWith('guides/index.json'))return e.respondWith(fresh(e));
+  if(/\/guides\/\w+\.json$/.test(u.pathname))return e.respondWith(fresh(e));
   if(u.pathname.endsWith('.pdf'))return;
   return e.respondWith(kept(r,V));
  }
