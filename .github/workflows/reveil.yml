@@ -1,0 +1,22 @@
+# Garde le serveur des comptes (Supabase, offre gratuite) actif : quelques demandes chaque jour.
+# Aucun compte utilisé, aucune donnée lue. La clé est la clé publique de l'appli.
+name: Réveil du serveur
+on:
+  schedule:
+    - cron: '23 4,11,18 * * *'
+  push:
+    paths: ['.github/workflows/reveil.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for i in 1 2 3; do
+            curl -sS --fail-with-body --retry 4 --retry-all-errors --max-time 30 -X POST \
+              -H 'apikey: sb_publishable_J_kJdpVy0jjk_FdEvHn-eQ_3gcxHCOj' -H 'Content-Type: application/json' -d '{}' \
+              https://kvnazydwwehzitauvlsw.supabase.co/rest/v1/rpc/reveil
+            echo; sleep 5
+          done
