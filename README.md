@@ -16,3 +16,7 @@ Seulement des guides nationaux publics. Jamais un document interne d'un SDIS : c
 Photos : Wikimedia Commons, auteurs cités sous chaque photo. Lecteur PDF : PDF.js (licence Apache 2.0).
 
 Vidéos des gestes (`gestes/`) : animations [free-exercise-3d](https://github.com/webmatehq/free-exercise-3d), domaine public (CC0). Étirements, échauffement et corde à sauter : créés pour l'appli avec le même moteur, source dans `outils/gestes/ex_moi.js`.
+
+## Comptes
+
+Projet Supabase « objectif-caporal » (Paris). Identifiant et mot de passe, sans adresse mail : l'identifiant devient `identifiant@objectif-caporal.invalid`. Table `progressions` (une ligne par compte, chacun ne lit que la sienne), fonction `compte` pour créer et supprimer. Le numéro `rev` empêche un téléphone d'écraser l'autre ; `fusion()` réunit les deux. La clé dans `index.html` est publique. Ne jamais mettre une clé secrète dans ce dépôt.
