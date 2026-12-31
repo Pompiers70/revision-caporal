@@ -14,3 +14,5 @@ Seulement des guides nationaux publics. Jamais un document interne d'un SDIS : c
 6. Commit et push sur `main`.
 
 Photos : Wikimedia Commons, auteurs cités sous chaque photo. Lecteur PDF : PDF.js (licence Apache 2.0).
+
+Vidéos des gestes (`gestes/`) : animations [free-exercise-3d](https://github.com/webmatehq/free-exercise-3d), domaine public (CC0). Étirements, échauffement et corde à sauter : créés pour l'appli avec le même moteur, source dans `outils/gestes/ex_moi.js`.
